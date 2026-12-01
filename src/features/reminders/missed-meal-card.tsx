@@ -65,7 +65,7 @@ export function MissedMealCard({ userId }: { userId: string }) {
   async function logOption(option: MissedMealOption, index: number) {
     setBusy(`log-${index}`);
     try {
-      const { error } = await supabase.from("meal_logs").insert({ user_id: userId, logged_on: today, name: option.name, meal_type: meal!, nutrition: option.nutrition as unknown as Json });
+      const { error } = await supabase.from("meal_logs").insert({ user_id: userId, logged_on: today, name: option.name, meal_type: meal!, nutrition: option.nutrition as unknown as NonNullable<Json> });
       if (error) throw error;
       await close("logged", reason);
       toast.success(`${option.name} logged`);

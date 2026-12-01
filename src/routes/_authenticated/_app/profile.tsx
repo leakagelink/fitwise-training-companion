@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { deleteMyAccount } from "@/features/account/account.functions";
 import { useQuery } from "@tanstack/react-query";
 import { getAdminIdentity } from "@/features/admin/admin.functions";
+import { ReferralCard } from "@/features/referral/referral-card";
 import { AccountServices } from "@/features/account/service-panel";
 import { getOperationsIdentity } from "@/features/admin/operations.functions";
 
@@ -82,6 +83,7 @@ function Profile() {
           Sign out
         </button>
       </div>
+      <ReferralCard />
       <AccountServices />
       <Button
         variant="destructive"

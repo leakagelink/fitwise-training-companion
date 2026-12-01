@@ -33,6 +33,7 @@ function AuthPage() {
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
+  useEffect(() => { const r = new URLSearchParams(window.location.search).get("ref"); if (r) { try { localStorage.setItem("mz-ref", r.toUpperCase().replace(/[^A-Z0-9]/g, "")); } catch { /* storage unavailable */ } } }, []);
   const [sent, setSent] = useState(false);
   const [method, setMethod] = useState<"email" | "phone">("email");
 

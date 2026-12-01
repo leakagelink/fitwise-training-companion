@@ -171,7 +171,7 @@ function Nutrition() {
           logged_on: date,
           name,
           meal_type: type,
-          nutrition: nutrition as unknown as Json,
+          nutrition: nutrition as unknown as NonNullable<Json>,
           meal_key: key ?? null,
         },
         { onConflict: "user_id,logged_on,meal_key" },
@@ -222,7 +222,7 @@ function Nutrition() {
     );
     const { error } = await supabase
       .from("nutrition_plans")
-      .update({ days: next as unknown as Json })
+      .update({ days: next as unknown as NonNullable<Json> })
       .eq("id", plan.id);
     if (error) toast.error("Could not adjust serving");
     else await refresh();

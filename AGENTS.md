@@ -63,3 +63,4 @@ use the editor.
 - The Android wrapper config is the committed capacitor.config.json: it loads the primary custom domain and allows navigation to every published host that redirects there — an unlisted redirect host makes Android open the system browser.
 - Account localization lives in src/features/language with an owner-scoped root provider and JSX runtime; preserve form values, refs and stored canonical recipes, and cache only static text — keeps language changes private and prevents data or control corruption.
 
+- Referral codes, festival offers, rates and commissions live in database functions (admin_referral checks admin role); commission rate = per-affiliate override, else code rate, else default, recorded by a purchase_history trigger — one place decides payouts.
