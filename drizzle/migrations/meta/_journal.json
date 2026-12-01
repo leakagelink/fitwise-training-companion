@@ -148,6 +148,13 @@
       "when": 1795696068523,
       "tag": "0020_coach_message_language",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796129139354,
+      "tag": "0021_referral_program",
+      "breakpoints": true
     }
   ]
 }

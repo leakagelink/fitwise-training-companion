@@ -20,6 +20,7 @@ export type Database = {
           selected_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           language_code: string
           selected_at?: string
@@ -51,6 +52,7 @@ export type Database = {
           resource: string
           target_user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -73,6 +75,33 @@ export type Database = {
         }
         Relationships: []
       }
+      affiliate_commission_overrides: {
+        Row: {
+          commission_pct: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          commission_pct: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          commission_pct?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "affiliate_commission_overrides_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ai_recommendations: {
         Row: {
           content: string
@@ -82,6 +111,7 @@ export type Database = {
           kind: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -109,6 +139,7 @@ export type Database = {
           updated_at: string
           workouts_enabled: boolean
         }
+        ComputedFields: never
         Insert: {
           announcement?: string
           coach_enabled?: boolean
@@ -139,6 +170,7 @@ export type Database = {
           user_id: string
           waist_cm: number | null
         }
+        ComputedFields: never
         Insert: {
           arm_cm?: number | null
           body_fat_pct?: number | null
@@ -174,6 +206,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           contact: string
           created_at?: string
@@ -209,16 +242,17 @@ export type Database = {
           created_at: string
           id: string
           language_code: string | null
-          parts: Json
+          parts: NonNullable<Json>
           role: string
           thread_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           language_code?: string | null
-          parts: Json
+          parts: NonNullable<Json>
           role: string
           thread_id: string
           user_id: string
@@ -227,7 +261,7 @@ export type Database = {
           created_at?: string
           id?: string
           language_code?: string | null
-          parts?: Json
+          parts?: NonNullable<Json>
           role?: string
           thread_id?: string
           user_id?: string
@@ -252,6 +286,7 @@ export type Database = {
           specialization: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           bio?: string
           experience_years?: number
@@ -282,6 +317,7 @@ export type Database = {
           kind: string
           starts_at: string
         }
+        ComputedFields: never
         Insert: {
           coach_name: string
           coach_user_id: string
@@ -312,6 +348,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           generation_id?: string | null
@@ -345,6 +382,7 @@ export type Database = {
           water_ml: number
           workout_done: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date?: string
@@ -384,6 +422,7 @@ export type Database = {
           status: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           cost_usd?: number | null
           created_at?: string
@@ -432,6 +471,7 @@ export type Database = {
           unit: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -477,6 +517,7 @@ export type Database = {
           translated_text: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           language_code: string
@@ -513,6 +554,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date: string
@@ -549,10 +591,11 @@ export type Database = {
           meal_key: string | null
           meal_type: string
           name: string
-          nutrition: Json
+          nutrition: NonNullable<Json>
           servings: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -560,7 +603,7 @@ export type Database = {
           meal_key?: string | null
           meal_type: string
           name: string
-          nutrition: Json
+          nutrition: NonNullable<Json>
           servings?: number
           user_id: string
         }
@@ -571,7 +614,7 @@ export type Database = {
           meal_key?: string | null
           meal_type?: string
           name?: string
-          nutrition?: Json
+          nutrition?: NonNullable<Json>
           servings?: number
           user_id?: string
         }
@@ -594,6 +637,7 @@ export type Database = {
           user_id: string | null
           workout_access: boolean
         }
+        ComputedFields: never
         Insert: {
           coach_access: boolean
           created_at?: string
@@ -650,6 +694,7 @@ export type Database = {
           price_minor: number
           workout_access: boolean
         }
+        ComputedFields: never
         Insert: {
           coach_access?: boolean
           created_at?: string
@@ -684,6 +729,7 @@ export type Database = {
           expiry_reminders: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           announcements?: boolean
           expiry_reminders?: boolean
@@ -707,7 +753,7 @@ export type Database = {
       nutrition_plans: {
         Row: {
           created_at: string
-          days: Json
+          days: NonNullable<Json>
           duration_days: number
           id: string
           is_active: boolean
@@ -716,9 +762,10 @@ export type Database = {
           start_date: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          days?: Json
+          days?: NonNullable<Json>
           duration_days?: number
           id?: string
           is_active?: boolean
@@ -729,7 +776,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          days?: Json
+          days?: NonNullable<Json>
           duration_days?: number
           id?: string
           is_active?: boolean
@@ -750,6 +797,7 @@ export type Database = {
           window_count: number
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           code_hash: string
@@ -780,6 +828,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -817,6 +866,7 @@ export type Database = {
           resource: string
           target_user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           created_at?: string
@@ -876,6 +926,7 @@ export type Database = {
           workout_frequency: number | null
           workout_location: string | null
         }
+        ComputedFields: never
         Insert: {
           activity_level?: string | null
           age?: number | null
@@ -938,6 +989,7 @@ export type Database = {
           taken_on: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -978,6 +1030,7 @@ export type Database = {
           status: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_minor: number
           currency: string
@@ -1002,6 +1055,173 @@ export type Database = {
         }
         Relationships: []
       }
+      referral_codes: {
+        Row: {
+          code: string
+          commission_pct: number | null
+          created_at: string
+          created_by: string | null
+          discount_pct: number | null
+          ends_at: string | null
+          id: string
+          is_active: boolean
+          kind: string
+          max_uses: number | null
+          owner_user_id: string | null
+          starts_at: string | null
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          commission_pct?: number | null
+          created_at?: string
+          created_by?: string | null
+          discount_pct?: number | null
+          ends_at?: string | null
+          id?: string
+          is_active?: boolean
+          kind?: string
+          max_uses?: number | null
+          owner_user_id?: string | null
+          starts_at?: string | null
+          title?: string
+        }
+        Update: {
+          code?: string
+          commission_pct?: number | null
+          created_at?: string
+          created_by?: string | null
+          discount_pct?: number | null
+          ends_at?: string | null
+          id?: string
+          is_active?: boolean
+          kind?: string
+          max_uses?: number | null
+          owner_user_id?: string | null
+          starts_at?: string | null
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "referral_codes_owner_user_id_fkey"
+            columns: ["owner_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      referral_commissions: {
+        Row: {
+          amount_minor: number
+          commission_pct: number
+          created_at: string
+          currency: string
+          id: string
+          purchase_id: string
+          referred_user_id: string | null
+          referrer_user_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_minor: number
+          commission_pct: number
+          created_at?: string
+          currency: string
+          id?: string
+          purchase_id: string
+          referred_user_id?: string | null
+          referrer_user_id: string
+          status?: string
+        }
+        Update: {
+          amount_minor?: number
+          commission_pct?: number
+          created_at?: string
+          currency?: string
+          id?: string
+          purchase_id?: string
+          referred_user_id?: string | null
+          referrer_user_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "referral_commissions_referrer_user_id_fkey"
+            columns: ["referrer_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      referral_settings: {
+        Row: {
+          default_commission_pct: number
+          enabled: boolean
+          id: number
+          referee_discount_pct: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          default_commission_pct?: number
+          enabled?: boolean
+          id?: number
+          referee_discount_pct?: number
+          updated_at?: string
+        }
+        Update: {
+          default_commission_pct?: number
+          enabled?: boolean
+          id?: number
+          referee_discount_pct?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      referral_signups: {
+        Row: {
+          code: string
+          code_id: string | null
+          created_at: string
+          referred_user_id: string
+          referrer_user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          code_id?: string | null
+          created_at?: string
+          referred_user_id: string
+          referrer_user_id?: string | null
+        }
+        Update: {
+          code?: string
+          code_id?: string | null
+          created_at?: string
+          referred_user_id?: string
+          referrer_user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "referral_signups_code_id_fkey"
+            columns: ["code_id"]
+            isOneToOne: false
+            referencedRelation: "referral_codes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "referral_signups_referred_user_id_fkey"
+            columns: ["referred_user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       reminder_settings: {
         Row: {
           breakfast_at: string
@@ -1020,6 +1240,7 @@ export type Database = {
           workout_at: string
           workout_on: boolean
         }
+        ComputedFields: never
         Insert: {
           breakfast_at?: string
           breakfast_on?: boolean
@@ -1072,6 +1293,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           body: string
@@ -1103,6 +1325,7 @@ export type Database = {
           granted_by: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           capability: string
           created_at?: string
@@ -1134,6 +1357,7 @@ export type Database = {
           id: string
           ticket_id: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           body: string
@@ -1170,6 +1394,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -1204,6 +1429,7 @@ export type Database = {
           exercise_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           exercise_id: string
@@ -1227,6 +1453,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -1263,6 +1490,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -1283,6 +1511,7 @@ export type Database = {
           user_id: string
           weight_kg: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1311,6 +1540,7 @@ export type Database = {
           sets: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           day_id: string
           exercise_id: string
@@ -1352,6 +1582,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           day_index: number
           focus?: string | null
@@ -1387,6 +1618,7 @@ export type Database = {
           summary: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1415,6 +1647,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           day_id?: string | null
           finished_at?: string | null
@@ -1456,6 +1689,7 @@ export type Database = {
           user_id: string
           weight_kg: number | null
         }
+        ComputedFields: never
         Insert: {
           completed?: boolean
           exercise_id: string
@@ -1512,6 +1746,10 @@ export type Database = {
         }
         Returns: string
       }
+      admin_referral: {
+        Args: { _action: string; _payload: Json }
+        Returns: undefined
+      }
       admin_save_record: {
         Args: {
           _actor: string
@@ -1543,6 +1781,8 @@ export type Database = {
         }
         Returns: string
       }
+      apply_referral_code: { Args: { _code: string }; Returns: string }
+      create_my_referral_code: { Args: { _code: string }; Returns: string }
       current_user_has_slot_booking: {
         Args: { _slot: string }
         Returns: boolean
@@ -1565,7 +1805,10 @@ export type Database = {
         Args: { _capability: string; _user: string }
         Returns: boolean
       }
-      send_expiry_notifications: { Args: never; Returns: number }
+      send_expiry_notifications: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       staff_operation: {
         Args: { _action: string; _actor: string; _payload: Json }
         Returns: undefined
