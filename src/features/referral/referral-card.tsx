@@ -70,3 +70,14 @@ export function ReferralCard() {
     </section>
   );
 }
+
+/** Applies a referral code saved at sign-up once the user has a session. */
+export async function applyPendingReferral() {
+  let code: string | null = null;
+  try { code = localStorage.getItem(PENDING_REF_KEY); } catch { return; }
+  if (!code || code.length < 4) return;
+  const { error } = await supabase.rpc("apply_referral_code", { _code: code });
+  try { localStorage.removeItem(PENDING_REF_KEY); } catch { /* ignore */ }
+  if (error) { if (!/already/i.test(error.message)) toast.error(`Referral code: ${error.message}`); }
+  else toast.success("Referral code applied");
+}

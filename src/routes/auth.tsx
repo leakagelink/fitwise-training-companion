@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { applyPendingReferral } from "@/features/referral/referral-card";
 import { toast } from "sonner";
 import { Loader2, MailCheck } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -34,6 +35,13 @@ function AuthPage() {
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   useEffect(() => { const r = new URLSearchParams(window.location.search).get("ref"); if (r) { try { localStorage.setItem("mz-ref", r.toUpperCase().replace(/[^A-Z0-9]/g, "")); } catch { /* storage unavailable */ } } }, []);
+  const [refCode, setRefCode] = useState("");
+  useEffect(() => { try { setRefCode(localStorage.getItem("mz-ref") ?? ""); } catch { /* storage unavailable */ } }, []);
+  function updateRef(v: string) {
+    const c = v.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 20);
+    setRefCode(c);
+    try { if (c) localStorage.setItem("mz-ref", c); else localStorage.removeItem("mz-ref"); } catch { /* storage unavailable */ }
+  }
   const [sent, setSent] = useState(false);
   const [method, setMethod] = useState<"email" | "phone">("email");
 
@@ -41,6 +49,7 @@ function AuthPage() {
     let active = true;
     void supabase.auth.getSession().then(async ({ data }) => {
       if (!data.session) return;
+      await applyPendingReferral();
       const identity = await qc.fetchQuery(workspaceQuery);
       if (active) await navigate({ to: workspaceDestination(identity.isAdmin), replace: true });
     }).catch(err => toast.error(err instanceof Error ? err.message : "Could not open workspace"));
@@ -48,6 +57,7 @@ function AuthPage() {
   }, [navigate, qc]);
 
   async function openWorkspace() {
+    await applyPendingReferral();
     const identity = await qc.fetchQuery(workspaceQuery);
     await navigate({ to: workspaceDestination(identity.isAdmin), replace: true });
   }
@@ -100,6 +110,12 @@ function AuthPage() {
               <Button type="button" variant={method === "email" ? "default" : "ghost"} onClick={() => setMethod("email")}>Email</Button>
               <Button type="button" variant={method === "phone" ? "default" : "ghost"} onClick={() => setMethod("phone")}>Mobile number</Button>
             </div>
+            {mode === "signup" && (
+              <div className="mt-4 space-y-1.5">
+                <Label htmlFor="ref-code">Referral code (optional)</Label>
+                <Input id="ref-code" value={refCode} onChange={(e) => updateRef(e.target.value)} placeholder="e.g. RAHUL10" autoCapitalize="characters" maxLength={20} />
+              </div>
+            )}
             {method === "phone" ? <PhoneLogin key={mode} mode={mode} onVerified={openWorkspace} /> : <form onSubmit={submit} className="mt-6 space-y-4">
               {mode === "signup" && (
                 <div className="space-y-1.5">
