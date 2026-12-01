@@ -17,7 +17,7 @@ async function loadMine() {
     supabase.from("referral_signups").select("referred_user_id").eq("referrer_user_id", uid),
     supabase.from("referral_signups").select("code").eq("referred_user_id", uid).maybeSingle(),
     supabase.from("referral_commissions").select("amount_minor, currency, status").eq("referrer_user_id", uid),
-    supabase.from("referral_settings").select("*").eq("id", 1).maybeSingle(),
+    supabase.rpc("get_referral_program").maybeSingle(),
     supabase.from("affiliate_commission_overrides").select("commission_pct").eq("user_id", uid).maybeSingle(),
   ]);
   const earned = (comm.data ?? []).filter(c => c.status !== "cancelled").reduce((s, c) => s + c.amount_minor, 0);

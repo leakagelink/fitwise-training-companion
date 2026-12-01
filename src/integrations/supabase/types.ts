@@ -1794,6 +1794,14 @@ export type Database = {
           id: string
         }[]
       }
+      get_referral_program: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          default_commission_pct: number
+          enabled: boolean
+          referee_discount_pct: number
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
