@@ -1,4 +1,4 @@
-# Fitwise Training Companion
+# Muscles Zone
 
 Build a completely new, production-oriented AI Fitness Trainer application from scratch using Lovable and Lovable Cloud following the attached specification.
 
